@@ -1,0 +1,24 @@
+{
+  "skip_dirs": [".godot", ".git", "addons", "__pycache__"],
+  "rules": [
+    {
+      "id": "DETERMINISTIC_SIM_NO_GLOBAL_RNG",
+      "description": "Core simulation directories must use explicit seeded RNG rather than global randf/randi.",
+      "targets": ["scripts/systems"],
+      "scan_exts": [".gd"],
+      "exclude_files": [],
+      "strip_comments": true,
+      "pattern": "\\b(?:randf|randf_range|randi|randi_range|randfn|RandomNumberGenerator)\\b"
+    },
+    {
+      "id": "NO_LEGACY_FEATURE_SWITCHES",
+      "description": "Prevent deleted legacy *_SEALED or *_LEGACY_FLAG toggles from creeping back in.",
+      "targets": ["scripts", "project.godot"],
+      "scan_exts": [".gd", ".tscn", ".tres", ".cfg"],
+      "include_filenames": ["project.godot"],
+      "exclude_files": [],
+      "strip_comments": false,
+      "pattern": "\\b[A-Z0-9_]+(?:_SEALED|_LEGACY_FLAG)\\b"
+    }
+  ]
+}

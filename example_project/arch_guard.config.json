@@ -1,0 +1,29 @@
+{
+  "baseline_path": "res://arch_baseline.json",
+  "scan_dirs": ["res://scripts"],
+  "file_line_cap": 600,
+  "file_baseline_slack": 0,
+  "func_line_cap": 60,
+  "func_baseline_slack": 0,
+  "data_table_prefixes": ["scripts/data/"],
+  "data_table_exact": [],
+  "data_table_suffixes": ["Data.gd"],
+  "tools_prefixes": ["scripts/tools/", "addons/arch_guard/"],
+  "systems_prefix": "scripts/systems/",
+  "singleton_file": "scripts/core/AppState.gd",
+  "singleton_names": ["AppState", "app_state"],
+  "known_subsystems": ["inventory", "economy", "quests"],
+  "protected_fields": [
+    {
+      "field": "credits",
+      "allowed_files": ["scripts/core/AppState.gd"]
+    }
+  ],
+  "forbidden_imports": [
+    {
+      "id": "no_upward_hud_ref",
+      "dir_prefix": "scripts/ui/panels/",
+      "pattern": "\\bMainHUD\\b|\\bget_parent\\s*\\(|\\bowner\\b"
+    }
+  ]
+}

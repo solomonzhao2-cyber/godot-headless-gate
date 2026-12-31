@@ -1,0 +1,7 @@
+{
+	"files_over_cap": {},
+	"functions_over_cap": {},
+	"private_access": {},
+	"subsystem_calls": [],
+	"ui_singleton_writes": {}
+}

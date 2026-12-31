@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python-and-shell-tests:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Bash syntax check
+        run: bash -n bin/gate.sh
+      - name: Run full unit test suite (static_guard, sandbox_ctl, gate CLI)
+        run: python3 -m unittest discover -s tests -v
+      - name: Run gate self-check against example_project
+        run: bash bin/gate.sh self-check
